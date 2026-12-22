@@ -80,7 +80,7 @@
       ],
       "stackHeading": "Stack",
       "stack": [".NET 10", "ASP.NET Core Web API", "EF Core 10", "SQL Server 2022", "Next.js 16", "React 19", "Tailwind CSS 4", "Leaflet", "Docker Compose", "Caddy", "GitHub Actions", "Cloudflare R2", "Authentica SMS"],
-      "aiNote": "Built with AI-assisted development (Claude Code), with every change reviewed and tested.",
+      "aiNote": "",
       "demo": {
         "heading": "Try the idea: search by radius",
         "help": "Move the slider to change the radius, or select a spot on the map to search from there.",

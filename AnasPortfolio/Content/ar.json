@@ -80,7 +80,7 @@
       ],
       "stackHeading": "التقنيات",
       "stack": [".NET 10", "ASP.NET Core Web API", "EF Core 10", "SQL Server 2022", "Next.js 16", "React 19", "Tailwind CSS 4", "Leaflet", "Docker Compose", "Caddy", "GitHub Actions", "Cloudflare R2", "Authentica SMS"],
-      "aiNote": "طُوّر المشروع بمساعدة الذكاء الاصطناعي (Claude Code)، مع مراجعة كل تغيير واختباره.",
+      "aiNote": "",
       "demo": {
         "heading": "جرّب الفكرة: البحث ضمن نطاق",
         "help": "حرّك المؤشر لتغيير النطاق، أو اختر نقطة على الخريطة للبحث منها.",

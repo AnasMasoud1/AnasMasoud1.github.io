@@ -178,7 +178,10 @@
                                 <li><bdi>@item</bdi></li>
                             }
                         </ul>
-                        <p class="small">@star.AiNote</p>
+                        @if (star.AiNote.Length > 0)
+                        {
+                            <p class="small">@star.AiNote</p>
+                        }
                     </div>
                 </div>
 
