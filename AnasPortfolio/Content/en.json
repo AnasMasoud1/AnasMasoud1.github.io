@@ -91,15 +91,28 @@
         "mapAlt": "Illustrated street map with a circular search zone"
       }
     },
+    "second": {
+      "name": "SOUQ",
+      "summary": "An online marketplace where people list their own products, and buyers browse, search and order them.",
+      "featuresHeading": "What it does",
+      "features": [
+        { "name": "Seller listings", "description": "Members add products with a photo, price and category, and see their own list in one place." },
+        { "name": "Browse and search", "description": "Products by category, search by name, and sorting by price or newest." },
+        { "name": "Cart and orders", "description": "A cart for each member with quantities and totals, then an order form with delivery details." },
+        { "name": "Admin panel", "description": "Admin-only pages to manage products, categories and orders, built on ASP.NET Core Identity roles." }
+      ],
+      "stackHeading": "Stack",
+      "stack": ["C#", ".NET 6", "ASP.NET Core MVC", "EF Core 6", "SQL Server", "ASP.NET Core Identity", "Bootstrap", "jQuery"]
+    },
     "othersHeading": "Other projects",
     "others": [
       { "name": "Object Storage System", "description": "A storage API where the place files are kept can be swapped: AWS S3, database or local disk.", "tech": "ASP.NET Core Web API" },
-      { "name": "SOUQ Classified Ads Marketplace", "description": "A marketplace with listing management, search and filtering.", "tech": "ASP.NET Core MVC" },
       { "name": "Passport Renewal Portal", "description": "A portal for submitting documents and tracking the status of a request.", "tech": "ASP.NET Core MVC" }
     ]
   },
   "experience": {
     "heading": "Experience",
+    "pointsLabel": "What I did",
     "jobs": [
       {
         "period": "2026 to present",

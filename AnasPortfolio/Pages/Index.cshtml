@@ -57,9 +57,28 @@
 <main id="main">
     <section class="hero">
         <div class="wrap hero-grid">
-            <div class="hero-text">
+            <div class="hero-head">
                 <h1>@hero.Name</h1>
                 <p class="hero-title">@hero.Title</p>
+            </div>
+            <div class="portrait">
+                <svg viewBox="0 0 400 400" aria-hidden="true">
+                    <defs><clipPath id="disc"><circle cx="200" cy="200" r="160" /></clipPath></defs>
+                    <circle class="ring" cx="200" cy="200" r="197" />
+                    <circle class="ring near" cx="200" cy="200" r="178" />
+                    <g clip-path="url(#disc)">
+                        <rect class="land" x="40" y="40" width="320" height="320" />
+                        <path class="street" d="M30 96 370 80M30 150 370 138M30 262 370 252M30 316 370 308M88 30 98 370M146 30 154 370M262 30 268 370M320 30 326 370" />
+                        <path class="street wide" d="M30 212 370 194M30 330C120 300 150 240 210 210S320 110 370 40" />
+                    </g>
+                    <circle class="edge" cx="200" cy="200" r="160" />
+                    <circle class="dot" cx="26" cy="162" r="6" /><circle class="dot" cx="361" cy="86" r="8" /><circle class="dot" cx="340" cy="339" r="5" />
+                </svg>
+                <img src="@Model.Asset("images/portrait-864.webp")"
+                     srcset="@Model.Asset("images/portrait-400.webp") 400w, @Model.Asset("images/portrait-864.webp") 864w"
+                     sizes="(max-width: 800px) 38vw, 400px" width="864" height="970" alt="@hero.PhotoAlt" fetchpriority="high" />
+            </div>
+            <div class="hero-body">
                 <p class="hero-statement">@hero.Statement</p>
                 <p class="hero-status">@hero.Availability</p>
                 <div class="actions">
@@ -71,9 +90,6 @@
                     <a class="button" href="#contact">@hero.Contact</a>
                 </div>
             </div>
-            <img class="hero-photo" src="@Model.Asset("images/anas-masoud-864.webp")"
-                 srcset="@Model.Asset("images/anas-masoud-480.webp") 480w, @Model.Asset("images/anas-masoud-864.webp") 864w"
-                 sizes="(max-width: 800px) 100vw, 480px" width="864" height="1080" alt="@hero.PhotoAlt" fetchpriority="high" />
         </div>
     </section>
 
@@ -95,7 +111,7 @@
 
     <section class="wrap block" id="skills">
         <h2>@t.Skills.Heading</h2>
-        <div class="rows">
+        <div class="rows swipe">
             @foreach (var group in t.Skills.Groups)
             {
                 <div class="row">
@@ -167,12 +183,38 @@
                 </div>
 
                 <h4>@star.HighlightsHeading</h4>
-                <dl class="highlights">
+                <dl class="highlights swipe">
                     @foreach (var highlight in star.Highlights)
                     {
                         <div><dt>@highlight.Name</dt><dd>@highlight.Description</dd></div>
                     }
                 </dl>
+            </div>
+        </article>
+
+        @{ var second = t.Projects.Second; }
+        <article class="second">
+            <div class="wrap second-grid">
+                <div>
+                    <h3>@second.Name</h3>
+                    <p class="lead">@second.Summary</p>
+                    <h4>@second.StackHeading</h4>
+                    <ul class="words">
+                        @foreach (var item in second.Stack)
+                        {
+                            <li><bdi>@item</bdi></li>
+                        }
+                    </ul>
+                </div>
+                <div>
+                    <h4>@second.FeaturesHeading</h4>
+                    <dl class="features">
+                        @foreach (var feature in second.Features)
+                        {
+                            <div><dt>@feature.Name</dt><dd>@feature.Description</dd></div>
+                        }
+                    </dl>
+                </div>
             </div>
         </article>
 
@@ -200,12 +242,15 @@
                     <div>
                         <h3>@job.Role</h3>
                         <p class="company">@job.Company</p>
-                        <ul>
-                            @foreach (var point in job.Points)
-                            {
-                                <li>@point</li>
-                            }
-                        </ul>
+                        <details open>
+                            <summary>@t.Experience.PointsLabel</summary>
+                            <ul>
+                                @foreach (var point in job.Points)
+                                {
+                                    <li>@point</li>
+                                }
+                            </ul>
+                        </details>
                     </div>
                 </li>
             }
@@ -230,7 +275,7 @@
     <section class="wrap block" id="services">
         <h2>@t.Services.Heading</h2>
         <p class="lead">@t.Services.Intro</p>
-        <ul class="services">
+        <ul class="services swipe">
             @foreach (var service in t.Services.Items)
             {
                 <li>
@@ -255,14 +300,14 @@
                     <input id="f-name" name="name" autocomplete="name" required maxlength="100" />
                 </div>
                 <div class="field">
-                    <label for="f-email">@form.Email</label>
-                    <input id="f-email" name="email" type="email" autocomplete="email" dir="ltr" required maxlength="200" />
-                </div>
-                <div class="field">
                     <label for="f-phone">@form.Phone</label>
                     <input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" required maxlength="25" />
                 </div>
-                <div class="field">
+                <div class="field full">
+                    <label for="f-email">@form.Email</label>
+                    <input id="f-email" name="email" type="email" autocomplete="email" dir="ltr" required maxlength="200" />
+                </div>
+                <div class="field full">
                     <label for="f-service">@form.Service</label>
                     <select id="f-service" name="service" required>
                         <option value="">@form.ServicePlaceholder</option>
@@ -273,7 +318,7 @@
                         <option>@form.OtherService</option>
                     </select>
                 </div>
-                <div class="field">
+                <div class="field full">
                     <label for="f-timeline">@form.Timeline</label>
                     <select id="f-timeline" name="timeline">
                         @foreach (var option in form.Timelines)
@@ -282,7 +327,7 @@
                         }
                     </select>
                 </div>
-                <div class="field">
+                <div class="field full">
                     <label for="f-budget">@form.Budget <span class="optional">(@form.Optional)</span></label>
                     <input id="f-budget" name="budget" inputmode="numeric" maxlength="50" />
                 </div>
@@ -311,12 +356,12 @@
         <dl class="contact">
             @if (site.HasEmail)
             {
-                <div><dt>@t.Contact.Email</dt><dd><a href="mailto:@site.Email"><bdi>@site.Email</bdi></a></dd></div>
+                <div class="long"><dt>@t.Contact.Email</dt><dd><a href="mailto:@site.Email"><bdi>@site.Email</bdi></a></dd></div>
             }
             <div><dt>@t.Contact.Phone</dt><dd><a href="@site.Tel"><bdi dir="ltr">@site.PhoneDisplay</bdi></a></dd></div>
             <div><dt>@t.Contact.WhatsApp</dt><dd><a href="@site.WhatsApp" target="_blank" rel="noopener">@t.Contact.WhatsAppAction</a></dd></div>
-            <div><dt>LinkedIn</dt><dd><a href="@site.LinkedIn" target="_blank" rel="noopener"><bdi>@site.LinkedIn.Replace("https://www.", "")</bdi></a></dd></div>
-            <div><dt>GitHub</dt><dd><a href="@site.GitHub" target="_blank" rel="noopener"><bdi>@site.GitHub.Replace("https://", "")</bdi></a></dd></div>
+            <div class="long"><dt>LinkedIn</dt><dd><a href="@site.LinkedIn" target="_blank" rel="noopener"><bdi>@site.LinkedIn.Replace("https://www.", "")</bdi></a></dd></div>
+            <div class="long"><dt>GitHub</dt><dd><a href="@site.GitHub" target="_blank" rel="noopener"><bdi>@site.GitHub.Replace("https://", "")</bdi></a></dd></div>
         </dl>
     </section>
 </main>

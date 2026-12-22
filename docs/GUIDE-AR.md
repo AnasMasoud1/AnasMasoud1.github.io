@@ -27,8 +27,6 @@
 
 ## 3. النشر المجاني على GitHub Pages
 
-**قبل البدء:** تأكد أن ملف النشر موجود في `.github/workflows/deploy.yml` بجانب ملف `AnasPortfolio.sln`. إذا لم يكن موجودًا، أنشئ المجلد `.github` وداخله `workflows`، وضع فيه الملف `deploy.yml`.
-
 1. في Visual Studio: من قائمة Git اختر Create Git Repository.
 2. اختر حسابك في GitHub، واكتب اسم المستودع بالضبط: `AnasMasoud1.github.io`، واجعله عامًا (ألغِ تحديد Private).
 3. اضغط Create and Push.
@@ -49,11 +47,13 @@
 | النصوص الإنجليزية | `Content/en.json` |
 | النصوص العربية | `Content/ar.json` |
 | الجوال والبريد والروابط | `Content/site.json` |
-| الصورة الشخصية | `wwwroot/images/anas-masoud-864.webp` (864×1080) و`anas-masoud-480.webp` (480×600) |
+| الصورة الشخصية داخل الدائرة | `wwwroot/images/portrait-864.webp` (864×970) و`portrait-400.webp` (400×449)، بخلفية شفافة |
 | صورة المشاركة في واتساب ولينكدإن | `wwwroot/images/share-en.jpg` و`share-ar.jpg` (1200×630) |
 | الألوان | أول ملف `wwwroot/css/site.css` |
 
-**إضافة مشروع:** انسخ أحد العناصر داخل `projects` ثم `others` في ملفي `en.json` و`ar.json`، وعدّل `name` و`description` و`tech`.
+**مشروع SOUQ:** نصوصه داخل `projects` ثم `second` في الملفين.
+
+**إضافة مشروع صغير:** انسخ أحد العناصر داخل `projects` ثم `others` في ملفي `en.json` و`ar.json`، وعدّل `name` و`description` و`tech`.
 
 **إضافة خدمة:** بالطريقة نفسها داخل `services` ثم `items`. تظهر تلقائيًا في قائمة النموذج.
 

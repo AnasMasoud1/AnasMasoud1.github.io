@@ -63,7 +63,13 @@ public record Skills(string Heading, IReadOnlyList<SkillGroup> Groups);
 
 public record SkillGroup(string Name, IReadOnlyList<string> Items);
 
-public record Projects(string Heading, FeaturedProject Featured, string OthersHeading, IReadOnlyList<Project> Others);
+public record Projects(
+    string Heading, FeaturedProject Featured, DetailedProject Second, string OthersHeading, IReadOnlyList<Project> Others);
+
+/// <summary>A medium-size project: summary, features and stack.</summary>
+public record DetailedProject(
+    string Name, string Summary, string FeaturesHeading, IReadOnlyList<Project> Features,
+    string StackHeading, IReadOnlyList<string> Stack);
 
 public record FeaturedProject(
     string Name, string Summary, string ProblemHeading, string Problem, string SolutionHeading, string Solution,
@@ -75,7 +81,7 @@ public record Project(string Name, string Description, string? Tech = null);
 public record RadiusDemo(string Heading, string Help, string RadiusLabel, string Unit, string Result, string Note, string MapAlt);
 
 public record Experience(
-    string Heading, IReadOnlyList<Job> Jobs, string EducationHeading, Job Education,
+    string Heading, string PointsLabel, IReadOnlyList<Job> Jobs, string EducationHeading, Job Education,
     string WorkshopsHeading, IReadOnlyList<string> Workshops);
 
 public record Job(string Period, string Role, string Company, IReadOnlyList<string> Points);

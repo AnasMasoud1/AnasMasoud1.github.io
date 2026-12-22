@@ -38,6 +38,12 @@ if (menuButton && menu) {
   });
 }
 
+/* On small screens older jobs start folded; on wide screens everything is open. */
+const small = matchMedia("(max-width: 800px)");
+const foldJobs = () => document.querySelectorAll(".timeline details").forEach((job, i) => { job.open = !small.matches || i === 0; });
+foldJobs();
+small.addEventListener("change", foldJobs);
+
 /* Changing language keeps the visitor at the same section. */
 for (const link of document.querySelectorAll("[data-language]")) {
   link.addEventListener("click", () => {

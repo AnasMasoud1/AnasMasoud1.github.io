@@ -91,15 +91,28 @@
         "mapAlt": "خريطة شوارع مرسومة عليها دائرة تمثّل نطاق البحث"
       }
     },
+    "second": {
+      "name": "سوق (SOUQ)",
+      "summary": "سوق إلكتروني يعرض فيه الأعضاء منتجاتهم، ويتصفحها المشترون ويبحثون فيها ويطلبونها.",
+      "featuresHeading": "ماذا يقدّم",
+      "features": [
+        { "name": "منتجات البائعين", "description": "يضيف العضو منتجه مع صورة وسعر وتصنيف، ويجد كل منتجاته في صفحة واحدة." },
+        { "name": "التصفح والبحث", "description": "عرض المنتجات حسب التصنيف، والبحث بالاسم، والترتيب حسب السعر أو الأحدث." },
+        { "name": "السلة والطلبات", "description": "سلة لكل عضو بالكميات والمجموع، ثم نموذج طلب ببيانات التوصيل." },
+        { "name": "لوحة الإدارة", "description": "صفحات للمشرف فقط لإدارة المنتجات والتصنيفات والطلبات، بأدوار ASP.NET Core Identity." }
+      ],
+      "stackHeading": "التقنيات",
+      "stack": ["C#", ".NET 6", "ASP.NET Core MVC", "EF Core 6", "SQL Server", "ASP.NET Core Identity", "Bootstrap", "jQuery"]
+    },
     "othersHeading": "مشاريع أخرى",
     "others": [
       { "name": "نظام تخزين الملفات (Object Storage System)", "description": "واجهة API للتخزين يمكن فيها تبديل مكان حفظ الملفات: AWS S3 أو قاعدة البيانات أو القرص المحلي.", "tech": "ASP.NET Core Web API" },
-      { "name": "سوق الإعلانات المبوّبة (SOUQ)", "description": "سوق إلكتروني لإدارة الإعلانات مع البحث والتصفية.", "tech": "ASP.NET Core MVC" },
       { "name": "بوابة تجديد جواز السفر", "description": "بوابة لتقديم المستندات ومتابعة حالة الطلب.", "tech": "ASP.NET Core MVC" }
     ]
   },
   "experience": {
     "heading": "الخبرة",
+    "pointsLabel": "ما الذي عملت عليه",
     "jobs": [
       {
         "period": "2026 حتى الآن",
