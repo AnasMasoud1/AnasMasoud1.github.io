@@ -1,0 +1,10 @@
+@model string
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="@Model/images/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="@Model/images/icon-180.png" />
+<link rel="stylesheet" href="@Model/css/site.css" />
+<script>
+    // Runs before the page is drawn so a saved theme never flashes.
+    try { var saved = localStorage.getItem("theme"); if (saved) document.documentElement.dataset.theme = saved; } catch { }
+</script>
+<script src="@Model/js/site.js" defer></script>

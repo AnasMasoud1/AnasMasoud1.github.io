@@ -1,0 +1,24 @@
+@page "/404.html"
+@model NotFoundModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404</title>
+    <partial name="_Assets" model="Model.BasePath" />
+</head>
+<body>
+<main class="wrap lost">
+    @foreach (var t in Model.Languages)
+    {
+        <section lang="@t.Lang" dir="@t.Dir">
+            <h1>@t.NotFound.Heading</h1>
+            <p class="lead">@t.NotFound.Text</p>
+            <a class="button primary" href="@(Model.BasePath)@(t.Lang == "ar" ? "/ar/" : "/")">@t.NotFound.Link</a>
+        </section>
+    }
+</main>
+</body>
+</html>

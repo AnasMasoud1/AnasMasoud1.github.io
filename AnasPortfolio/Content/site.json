@@ -1,0 +1,18 @@
+{
+  // Public address of the site. The GitHub workflow replaces it with the real one when it publishes.
+  "publicUrl": "https://anasmasoud1.github.io",
+
+  // Your public email address. While it is empty, the site shows phone, WhatsApp and LinkedIn only.
+  "email": "anas.masoud9@gmail.com",
+  "phoneDisplay": "+966 53 231 7652",
+  "phoneInternational": "966532317652",
+  "linkedIn": "https://www.linkedin.com/in/anas-masoud",
+  "gitHub": "https://github.com/AnasMasoud1",
+
+  // Put this file in wwwroot/files. The "Download CV" button appears once the file is there.
+  "cvFile": "Anas_Masoud_CV.pdf",
+
+  // Free key from https://web3forms.com. It is meant to be public, so it can stay in the repository.
+  // While it is empty, "Send request" opens the visitor's email app instead.
+  "web3FormsAccessKey": "25252e0a-60c4-4f7d-8098-2110991ded28"
+}

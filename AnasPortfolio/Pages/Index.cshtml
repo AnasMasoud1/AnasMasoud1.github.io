@@ -1,0 +1,334 @@
+@page "/{lang:regex(^ar$)?}"
+@model IndexModel
+@{
+    var t = Model.Text;
+    var site = Model.Site;
+    var hero = t.Hero;
+    var star = t.Projects.Featured;
+    var form = t.Form;
+}
+<!DOCTYPE html>
+<html lang="@t.Lang" dir="@t.Dir">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@t.Meta.Title</title>
+    <meta name="description" content="@t.Meta.Description" />
+    <link rel="canonical" href="@Model.UrlFor(t.Lang)" />
+    <link rel="alternate" hreflang="en" href="@Model.UrlFor("en")" />
+    <link rel="alternate" hreflang="ar" href="@Model.UrlFor("ar")" />
+    <link rel="alternate" hreflang="x-default" href="@Model.UrlFor("en")" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="@t.Meta.Title" />
+    <meta property="og:description" content="@t.Meta.Description" />
+    <meta property="og:url" content="@Model.UrlFor(t.Lang)" />
+    <meta property="og:image" content="@(site.PublicUrl)/images/share-@(t.Lang).jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="@(t.Lang == "ar" ? "ar_SA" : "en_US")" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <partial name="_Assets" model="site.BasePath" />
+    <script type="application/ld+json">@Html.Raw(Model.PersonData)</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">@t.Nav.SkipToContent</a>
+
+<header class="bar">
+    <div class="wrap bar-row">
+        <a class="brand" href="@Model.Home">@hero.Name</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>@t.Nav.Menu</button>
+        <nav id="menu" aria-label="@t.Nav.MainMenu">
+            <ul>
+                @foreach (var link in t.Nav.Links)
+                {
+                    <li><a href="#@link.Target">@link.Text</a></li>
+                }
+            </ul>
+        </nav>
+        <div class="tools">
+            <a class="tool" href="@Model.OtherHome" lang="@t.Nav.OtherLanguageCode" hreflang="@t.Nav.OtherLanguageCode" data-language>@t.Nav.OtherLanguage</a>
+            <button class="tool icon" type="button" data-theme-toggle aria-label="@t.Nav.ToggleTheme" title="@t.Nav.ToggleTheme" hidden>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" /></svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="main">
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div class="hero-text">
+                <h1>@hero.Name</h1>
+                <p class="hero-title">@hero.Title</p>
+                <p class="hero-statement">@hero.Statement</p>
+                <p class="hero-status">@hero.Availability</p>
+                <div class="actions">
+                    @if (site.HasCv)
+                    {
+                        <a class="button primary" href="@Model.Asset("files/" + site.CvFile)" download>@hero.DownloadCv</a>
+                    }
+                    <a class="button @(site.HasCv ? "" : "primary")" href="#request">@hero.RequestService</a>
+                    <a class="button" href="#contact">@hero.Contact</a>
+                </div>
+            </div>
+            <img class="hero-photo" src="@Model.Asset("images/anas-masoud-864.webp")"
+                 srcset="@Model.Asset("images/anas-masoud-480.webp") 480w, @Model.Asset("images/anas-masoud-864.webp") 864w"
+                 sizes="(max-width: 800px) 100vw, 480px" width="864" height="1080" alt="@hero.PhotoAlt" fetchpriority="high" />
+        </div>
+    </section>
+
+    <section class="wrap block split" id="about">
+        <div>
+            <h2>@t.About.Heading</h2>
+            @foreach (var paragraph in t.About.Paragraphs)
+            {
+                <p class="lead">@paragraph</p>
+            }
+        </div>
+        <dl class="facts">
+            @foreach (var fact in t.About.Facts)
+            {
+                <div><dt>@fact.Label</dt><dd>@fact.Value</dd></div>
+            }
+        </dl>
+    </section>
+
+    <section class="wrap block" id="skills">
+        <h2>@t.Skills.Heading</h2>
+        <div class="rows">
+            @foreach (var group in t.Skills.Groups)
+            {
+                <div class="row">
+                    <h3>@group.Name</h3>
+                    <ul class="words">
+                        @foreach (var item in group.Items)
+                        {
+                            <li><bdi>@item</bdi></li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="block" id="projects">
+        <div class="wrap"><h2>@t.Projects.Heading</h2></div>
+        <article class="star">
+            <div class="wrap">
+                <header class="star-head">
+                    <h3>@star.Name</h3>
+                    <p>@star.Summary</p>
+                </header>
+
+                <div class="star-grid">
+                    <div class="demo" data-demo>
+                        <h4>@star.Demo.Heading</h4>
+                        <p id="demo-help">@star.Demo.Help</p>
+                        <svg class="map" viewBox="0 0 600 380" role="img" aria-label="@star.Demo.MapAlt" data-map>
+                            <rect width="600" height="380" class="land" />
+                            <g class="streets" fill="none">
+                                <path d="M-10 62 610 34M-10 128 610 104M-10 262 610 246M-10 334 610 322M66-10 88 390M158-10 176 390M352-10 362 390M446-10 452 390M536-10 540 390" />
+                                <path class="main" d="M-10 196 610 176M256-10 270 390M-10 372C140 330 180 250 330 214S520 96 610 -4" />
+                            </g>
+                            <circle class="zone" data-zone cx="300" cy="190" r="88" />
+                            <g data-places></g>
+                            <circle class="you" data-you cx="300" cy="190" r="7" />
+                        </svg>
+                        <div class="slider">
+                            <label for="radius">@star.Demo.RadiusLabel</label>
+                            <output for="radius" data-radius-text>2 @star.Demo.Unit</output>
+                            <input id="radius" type="range" min="0.5" max="4" step="0.5" value="2" aria-describedby="demo-help" />
+                        </div>
+                        <p class="demo-result" role="status" data-result></p>
+                        <pre class="query" dir="ltr"><code>WHERE Location.STDistance(@@point) &lt;= <b data-metres>2000</b></code></pre>
+                        <p class="small">@star.Demo.Note</p>
+                    </div>
+
+                    <div class="story">
+                        <h4>@star.ProblemHeading</h4>
+                        <p>@star.Problem</p>
+                        <h4>@star.SolutionHeading</h4>
+                        <p>@star.Solution</p>
+                        <dl class="numbers">
+                            @foreach (var number in star.Numbers)
+                            {
+                                <div><dt>@number.Label</dt><dd dir="ltr">@number.Value</dd></div>
+                            }
+                        </dl>
+                        <h4>@star.StackHeading</h4>
+                        <ul class="words">
+                            @foreach (var item in star.Stack)
+                            {
+                                <li><bdi>@item</bdi></li>
+                            }
+                        </ul>
+                        <p class="small">@star.AiNote</p>
+                    </div>
+                </div>
+
+                <h4>@star.HighlightsHeading</h4>
+                <dl class="highlights">
+                    @foreach (var highlight in star.Highlights)
+                    {
+                        <div><dt>@highlight.Name</dt><dd>@highlight.Description</dd></div>
+                    }
+                </dl>
+            </div>
+        </article>
+
+        <div class="wrap">
+            <h3 class="sub">@t.Projects.OthersHeading</h3>
+            <div class="rows">
+                @foreach (var project in t.Projects.Others)
+                {
+                    <div class="row">
+                        <h4>@project.Name</h4>
+                        <div><p>@project.Description</p><p class="tech"><bdi>@project.Tech</bdi></p></div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="wrap block" id="experience">
+        <h2>@t.Experience.Heading</h2>
+        <ol class="timeline">
+            @foreach (var job in t.Experience.Jobs)
+            {
+                <li>
+                    <p class="period">@job.Period</p>
+                    <div>
+                        <h3>@job.Role</h3>
+                        <p class="company">@job.Company</p>
+                        <ul>
+                            @foreach (var point in job.Points)
+                            {
+                                <li>@point</li>
+                            }
+                        </ul>
+                    </div>
+                </li>
+            }
+        </ol>
+        <div class="study">
+            <div>
+                <h3>@t.Experience.EducationHeading</h3>
+                <p>@t.Experience.Education.Role (@t.Experience.Education.Period)<br />@t.Experience.Education.Company</p>
+            </div>
+            <div>
+                <h3>@t.Experience.WorkshopsHeading</h3>
+                <ul class="words">
+                    @foreach (var workshop in t.Experience.Workshops)
+                    {
+                        <li><bdi>@workshop</bdi></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="wrap block" id="services">
+        <h2>@t.Services.Heading</h2>
+        <p class="lead">@t.Services.Intro</p>
+        <ul class="services">
+            @foreach (var service in t.Services.Items)
+            {
+                <li>
+                    <h3>@service.Name</h3>
+                    <p>@service.Description</p>
+                    <a href="#request" data-service="@service.Name" aria-label="@t.Services.QuoteLink: @service.Name">@t.Services.QuoteLink</a>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <section class="request" id="request">
+        <div class="wrap block split">
+            <div>
+                <h2>@form.Heading</h2>
+                <p class="lead">@form.Intro</p>
+            </div>
+            <form method="post" action="https://api.web3forms.com/submit" data-request novalidate>
+                <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <div class="field">
+                    <label for="f-name">@form.Name</label>
+                    <input id="f-name" name="name" autocomplete="name" required maxlength="100" />
+                </div>
+                <div class="field">
+                    <label for="f-email">@form.Email</label>
+                    <input id="f-email" name="email" type="email" autocomplete="email" dir="ltr" required maxlength="200" />
+                </div>
+                <div class="field">
+                    <label for="f-phone">@form.Phone</label>
+                    <input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" required maxlength="25" />
+                </div>
+                <div class="field">
+                    <label for="f-service">@form.Service</label>
+                    <select id="f-service" name="service" required>
+                        <option value="">@form.ServicePlaceholder</option>
+                        @foreach (var service in t.Services.Items)
+                        {
+                            <option>@service.Name</option>
+                        }
+                        <option>@form.OtherService</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="f-timeline">@form.Timeline</label>
+                    <select id="f-timeline" name="timeline">
+                        @foreach (var option in form.Timelines)
+                        {
+                            <option>@option</option>
+                        }
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="f-budget">@form.Budget <span class="optional">(@form.Optional)</span></label>
+                    <input id="f-budget" name="budget" inputmode="numeric" maxlength="50" />
+                </div>
+                <div class="field wide">
+                    <label for="f-details">@form.Details</label>
+                    <p class="hint" id="f-details-help">@form.DetailsHelp</p>
+                    <textarea id="f-details" name="details" rows="6" required minlength="20" maxlength="3000" data-hint="f-details-help" aria-describedby="f-details-help"></textarea>
+                </div>
+                <div class="actions wide">
+                    @if (site.CanSendByEmail)
+                    {
+                        <button class="button primary" type="submit" value="email">@form.Send</button>
+                    }
+                    <button class="button @(site.CanSendByEmail ? "" : "primary")" type="submit" value="whatsapp">@form.SendWhatsApp</button>
+                </div>
+                <p class="form-status wide" role="status" data-status></p>
+            </form>
+        </div>
+    </section>
+
+    <section class="wrap block split" id="contact">
+        <div>
+            <h2>@t.Contact.Heading</h2>
+            <p class="lead">@t.Contact.Intro</p>
+        </div>
+        <dl class="contact">
+            @if (site.HasEmail)
+            {
+                <div><dt>@t.Contact.Email</dt><dd><a href="mailto:@site.Email"><bdi>@site.Email</bdi></a></dd></div>
+            }
+            <div><dt>@t.Contact.Phone</dt><dd><a href="@site.Tel"><bdi dir="ltr">@site.PhoneDisplay</bdi></a></dd></div>
+            <div><dt>@t.Contact.WhatsApp</dt><dd><a href="@site.WhatsApp" target="_blank" rel="noopener">@t.Contact.WhatsAppAction</a></dd></div>
+            <div><dt>LinkedIn</dt><dd><a href="@site.LinkedIn" target="_blank" rel="noopener"><bdi>@site.LinkedIn.Replace("https://www.", "")</bdi></a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="@site.GitHub" target="_blank" rel="noopener"><bdi>@site.GitHub.Replace("https://", "")</bdi></a></dd></div>
+        </dl>
+    </section>
+</main>
+
+<footer class="foot">
+    <div class="wrap foot-row">
+        <p>© @DateTime.UtcNow.Year @t.Footer.Copyright</p>
+        <a href="@Model.OtherHome" lang="@t.Nav.OtherLanguageCode" hreflang="@t.Nav.OtherLanguageCode" data-language>@t.Nav.OtherLanguage</a>
+        <a href="#top">@t.Footer.BackToTop</a>
+    </div>
+</footer>
+
+<script type="application/json" id="page-data">@Html.Raw(Model.ScriptData)</script>
+</body>
+</html>

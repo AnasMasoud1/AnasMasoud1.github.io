@@ -1,0 +1,195 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "meta": {
+    "title": "Anas Masoud, .NET Full-Stack Developer in Riyadh",
+    "description": "Full-stack .NET developer with a backend focus in Riyadh. ASP.NET Core, EF Core, ABP Framework, SQL Server, React and Next.js. Available immediately.",
+    "jobTitle": ".NET Full-Stack Developer"
+  },
+  "nav": {
+    "skipToContent": "Skip to content",
+    "mainMenu": "Main menu",
+    "menu": "Menu",
+    "otherLanguage": "العربية",
+    "otherLanguageCode": "ar",
+    "toggleTheme": "Switch between light and dark",
+    "links": [
+      { "text": "About", "target": "about" },
+      { "text": "Skills", "target": "skills" },
+      { "text": "Projects", "target": "projects" },
+      { "text": "Experience", "target": "experience" },
+      { "text": "Services", "target": "services" },
+      { "text": "Contact", "target": "contact" }
+    ]
+  },
+  "hero": {
+    "name": "Anas Masoud",
+    "title": ".NET Full-Stack Developer",
+    "statement": "I build enterprise web applications with ASP.NET Core and SQL Server, from the requirements meeting to the running server.",
+    "availability": "In Riyadh, available immediately",
+    "photoAlt": "Portrait of Anas Masoud",
+    "downloadCv": "Download CV",
+    "requestService": "Request a service",
+    "contact": "Contact"
+  },
+  "about": {
+    "heading": "About",
+    "paragraphs": [
+      "I'm a full-stack .NET developer with a backend focus. I have built enterprise applications with ASP.NET Core, Entity Framework Core and the ABP Framework, and delivered client projects for the investment and government sectors in Agile teams.",
+      "Most recently I built and launched a full platform on .NET 10, SQL Server and Next.js, with automated tests, Docker and CI/CD."
+    ],
+    "facts": [
+      { "label": "Location", "value": "Riyadh, Saudi Arabia" },
+      { "label": "Availability", "value": "Immediately" },
+      { "label": "Education", "value": "Bachelor of Computer Science, Zarqa University" },
+      { "label": "Languages", "value": "Arabic (native), English (professional)" }
+    ]
+  },
+  "skills": {
+    "heading": "Skills",
+    "groups": [
+      { "name": "Back-end", "items": ["C#", ".NET 10", "ASP.NET Core MVC", "ASP.NET Core Web API", "EF Core", "LINQ", "ABP Framework", "REST APIs", "Domain-Driven Design", "OOP", "Dependency injection"] },
+      { "name": "Databases", "items": ["SQL Server", "T-SQL", "Stored procedures", "Indexing", "Query optimization", "Spatial data", "Relational design"] },
+      { "name": "Front-end", "items": ["React", "Next.js", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "jQuery", "Angular (foundational)"] },
+      { "name": "Security", "items": ["JWT", "Role-based access control", "SMS OTP", "Two-factor authentication", "Rate limiting"] },
+      { "name": "DevOps and testing", "items": ["Docker", "Linux", "GitHub Actions", "Azure DevOps", "Git", "Cloudflare", "xUnit"] },
+      { "name": "Ways of working", "items": ["Agile and Scrum", "Requirements gathering", "Client meetings", "AI-assisted development (Claude Code)"] }
+    ]
+  },
+  "projects": {
+    "heading": "Projects",
+    "featured": {
+      "name": "HerafyZone",
+      "summary": "A platform for finding nearby craftsmen in Riyadh, requesting their services and rating them, in Arabic, English and Urdu.",
+      "problemHeading": "The problem",
+      "problem": "Customers need a craftsman close to them. Craftsmen need to be found without showing the public exactly where they are.",
+      "solutionHeading": "What I built",
+      "solution": "A map search that finds craftsmen inside a chosen radius while hiding their exact locations, with accounts, ratings and an admin panel around it. I started it with a partner, then led it alone through launch.",
+      "numbers": [
+        { "label": "API endpoints", "value": "174" },
+        { "label": "database tables", "value": "38" },
+        { "label": "xUnit integration tests", "value": "550+" },
+        { "label": "front-end tests", "value": "252" }
+      ],
+      "highlightsHeading": "Engineering highlights",
+      "highlights": [
+        { "name": "Radius search", "description": "SQL Server geography type with spatial indexes." },
+        { "name": "Account security", "description": "JWT, SMS OTP and rate limiting, plus two-factor sign-in and audit logging for admins." },
+        { "name": "Safe referral budgets", "description": "Transactions, row locks and database constraints protect budgets when several updates arrive at once." },
+        { "name": "Reliable deployment", "description": "Docker Compose with health checks, rollback and encrypted backups." }
+      ],
+      "stackHeading": "Stack",
+      "stack": [".NET 10", "ASP.NET Core Web API", "EF Core 10", "SQL Server 2022", "Next.js 16", "React 19", "Tailwind CSS 4", "Leaflet", "Docker Compose", "Caddy", "GitHub Actions", "Cloudflare R2", "Authentica SMS"],
+      "aiNote": "Built with AI-assisted development (Claude Code), with every change reviewed and tested.",
+      "demo": {
+        "heading": "Try the idea: search by radius",
+        "help": "Move the slider to change the radius, or select a spot on the map to search from there.",
+        "radiusLabel": "Search radius",
+        "unit": "km",
+        "result": "{0} of {1} inside the zone",
+        "note": "A small illustration with sample data, not the live platform. It shows areas instead of pins because the platform hides exact locations.",
+        "mapAlt": "Illustrated street map with a circular search zone"
+      }
+    },
+    "othersHeading": "Other projects",
+    "others": [
+      { "name": "Object Storage System", "description": "A storage API where the place files are kept can be swapped: AWS S3, database or local disk.", "tech": "ASP.NET Core Web API" },
+      { "name": "SOUQ Classified Ads Marketplace", "description": "A marketplace with listing management, search and filtering.", "tech": "ASP.NET Core MVC" },
+      { "name": "Passport Renewal Portal", "description": "A portal for submitting documents and tracking the status of a request.", "tech": "ASP.NET Core MVC" }
+    ]
+  },
+  "experience": {
+    "heading": "Experience",
+    "jobs": [
+      {
+        "period": "2026 to present",
+        "role": "Independent Software Developer",
+        "company": "HerafyZone (self-initiated product), Riyadh",
+        "points": [
+          "Built the platform with .NET 10, EF Core, SQL Server, Next.js and React, and led it through launch.",
+          "Set up 550+ integration tests that run against SQL Server in GitHub Actions.",
+          "Deployed it to a cloud server with Docker Compose."
+        ]
+      },
+      {
+        "period": "2025",
+        "role": ".NET Full-Stack Developer",
+        "company": "LeadersSoft Company, Riyadh",
+        "points": [
+          "Developed enterprise applications with ASP.NET Core, EF Core, ABP Framework and SQL Server for ministry and corporate clients.",
+          "Built the customer ticketing system, including ticket transfer between administrators, for a Saudi investment company's real estate platform.",
+          "Implemented role-based permissions and multilingual features, and applied Domain-Driven Design to business logic.",
+          "Wrote and optimized SQL Server queries, stored procedures and schemas.",
+          "Joined client requirements meetings and delivered features in Agile sprints.",
+          "Independently built the company's own website."
+        ]
+      },
+      {
+        "period": "2023 to 2024",
+        "role": "Software Developer (Entry-Level Training)",
+        "company": "Masna3 Tech Company, Jordan",
+        "points": [
+          "Developed ASP.NET Core MVC features backed by SQL Server.",
+          "Created responsive pages with Bootstrap and JavaScript, and fixed defects together with QA."
+        ]
+      }
+    ],
+    "educationHeading": "Education",
+    "education": { "period": "2023", "role": "Bachelor of Computer Science", "company": "Zarqa University, Jordan", "points": [] },
+    "workshopsHeading": "Workshops attended",
+    "workshops": ["ITIL 4 Foundation", "PMP", "MS Project", "ECBA", "Lean Six Sigma Green Belt"]
+  },
+  "services": {
+    "heading": "Services",
+    "intro": "Have a system to build or an existing one to fix? These are the jobs I take on for clients.",
+    "quoteLink": "Request a quote",
+    "items": [
+      { "name": "Web applications and APIs", "description": "Built with ASP.NET Core, from the first requirements to a working release." },
+      { "name": "Admin dashboards", "description": "Manage your data and users, with permissions for each role." },
+      { "name": "SQL Server databases", "description": "Database design, plus speeding up slow queries." },
+      { "name": "System integrations", "description": "Connect your system to SMS and OTP, payments or maps." },
+      { "name": "Deployment", "description": "Docker setup and automated releases with CI/CD." },
+      { "name": "Maintenance and fixes", "description": "Bug fixing and improvements for .NET systems you already run." }
+    ]
+  },
+  "form": {
+    "heading": "Request a service",
+    "intro": "Tell me what you need and I'll reply with questions or a quote.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (WhatsApp)",
+    "service": "Service",
+    "servicePlaceholder": "Choose a service",
+    "otherService": "Something else",
+    "budget": "Budget in SAR",
+    "timeline": "When do you need it?",
+    "timelines": ["As soon as possible", "Within a month", "In one to three months", "No fixed date"],
+    "details": "Project description",
+    "detailsHelp": "What should the system do, and who will use it?",
+    "optional": "optional",
+    "send": "Send request",
+    "sendWhatsApp": "Send on WhatsApp",
+    "messages": {
+      "required": "Fill in this field.",
+      "invalidEmail": "Enter a complete email address, with @ and a domain.",
+      "invalidPhone": "Enter a phone number with at least 8 digits.",
+      "detailsTooShort": "Add a little more detail, at least 20 characters.",
+      "sending": "Sending your request…",
+      "sent": "Request sent. I'll reply to the email address you entered.",
+      "failed": "The request was not sent. Check your connection and try again, or send it on WhatsApp.",
+      "openedEmail": "Your email app should now be open with the request written. Press send there. If nothing opened, send it on WhatsApp.",
+      "openedWhatsApp": "WhatsApp opened with the request written. Press send there.",
+      "subject": "Service request"
+    }
+  },
+  "contact": {
+    "heading": "Contact",
+    "intro": "For a job opening or a quick question, reach me directly.",
+    "email": "Email",
+    "phone": "Phone",
+    "whatsApp": "WhatsApp",
+    "whatsAppAction": "Start a chat"
+  },
+  "footer": { "copyright": "Anas Masoud", "backToTop": "Back to top" },
+  "notFound": { "heading": "This page doesn't exist", "text": "The link may be old or mistyped.", "link": "Go to the home page" }
+}
