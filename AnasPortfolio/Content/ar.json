@@ -53,7 +53,7 @@
       { "name": "الواجهات الأمامية", "items": ["React", "Next.js", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "jQuery", "Angular (أساسيات)"] },
       { "name": "الأمان", "items": ["JWT", "الصلاحيات حسب الأدوار", "رمز التحقق عبر SMS", "المصادقة الثنائية", "تحديد معدل الطلبات"] },
       { "name": "النشر والاختبار", "items": ["Docker", "Linux", "GitHub Actions", "Azure DevOps", "Git", "Cloudflare", "xUnit"] },
-      { "name": "أسلوب العمل", "items": ["منهجيتا Agile وScrum", "جمع المتطلبات", "اجتماعات العملاء", "التطوير بمساعدة الذكاء الاصطناعي (Claude Code)"] }
+      { "name": "أسلوب العمل", "items": ["منهجيتا Agile وScrum", "جمع المتطلبات", "اجتماعات العملاء", "التطوير بمساعدة الذكاء الاصطناعي (Claude Code, GitHub Copilot)"] }
     ]
   },
   "projects": {

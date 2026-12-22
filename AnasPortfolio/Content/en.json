@@ -53,7 +53,7 @@
       { "name": "Front-end", "items": ["React", "Next.js", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "jQuery", "Angular (foundational)"] },
       { "name": "Security", "items": ["JWT", "Role-based access control", "SMS OTP", "Two-factor authentication", "Rate limiting"] },
       { "name": "DevOps and testing", "items": ["Docker", "Linux", "GitHub Actions", "Azure DevOps", "Git", "Cloudflare", "xUnit"] },
-      { "name": "Ways of working", "items": ["Agile and Scrum", "Requirements gathering", "Client meetings", "AI-assisted development (Claude Code)"] }
+      { "name": "Ways of working", "items": ["Agile and Scrum", "Requirements gathering", "Client meetings", "AI-assisted development (Claude Code, GitHub Copilot)"] }
     ]
   },
   "projects": {
