@@ -93,7 +93,7 @@
     },
     "second": {
       "name": "SOUQ",
-      "summary": "An online marketplace where people list their own products, and buyers browse, search and order them.",
+      "summary": "A hands-on training project: an online marketplace I built from the database to the admin panel. Members list their own products, and buyers browse, search and order them.",
       "featuresHeading": "What it does",
       "features": [
         { "name": "Seller listings", "description": "Members add products with a photo, price and category, and see their own list in one place." },
